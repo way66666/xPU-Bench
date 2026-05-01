@@ -33,8 +33,8 @@ def get_name(device=None):
     if not hasattr(torch, "npu"):
         raise RuntimeError("check your files and machine version")
 
-    resolved = check_useDevice(device)
-    return str(torch.npu.get_device_name(resolved))
+    rd= check_useDevice(device)
+    return str(torch.npu.get_device_name(rd))
 
 def check_useDevice(device=None):
     if device is None:
@@ -166,7 +166,7 @@ def pointDevice(d=None):
     global Usedevice
     D_str = str(R)
     if Usedevice is not None and Usedevice != D_str:
-        raise RuntimeError("can't switch npu device mid-process, start a new process instead")
+        raise RuntimeError("can't switch device mid-process please started new")
 
     torch.npu.set_device(R)
     Usedevice = D_str

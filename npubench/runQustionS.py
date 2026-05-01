@@ -112,11 +112,6 @@ def Compute_allclose(
             return False
         return t.allclose(i, k, absT=absT, Relative=Relative, equal_nan=True)
 
-    if isinstance(i, tuple) and isinstance(k, tuple):
-        return lengi == lenk and all(
-            Compute_allclose(l_item, r_item, absT=absT, Relative=Relative)
-            for l_item, r_item in zip(i, k)
-        )
 
     if isinstance(i, dict) and isinstance(k, dict):
         if set(i) != set(k):
@@ -124,6 +119,11 @@ def Compute_allclose(
         return all(
             Compute_allclose(i[key], k[key], absT=absT, Relative=Relative)
             for key in i
+        )
+    if isinstance(i, tuple) and isinstance(k, tuple):
+        return lengi == lenk and all(
+            Compute_allclose(l_item, r_item, absT=absT, Relative=Relative)
+            for l_item, r_item in zip(i, k)
         )
 
     return i == k
