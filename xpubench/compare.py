@@ -14,7 +14,7 @@ import sys
 import traceback
 import torch
 import torch_npu 
-from .question_set import LocalNpuBenchDataset
+from .question_set import LocalXpuBenchDataset
 from .static_check_code import  check_candidate_source
 from .xpu_machine import get_name, manual_seed, Tack_valuetodevice, check_useDevice, pointDevice
 from .runQustionS import clone_num, Compute_allclose
@@ -97,7 +97,7 @@ def reference_sov(
     if rolow in {"npubench", "bench", "benchmark"}:
         if level is None or problem_id is None:
             raise ValueError("level && problem_id are required")
-        ds = LocalNpuBenchDataset(level=level)
+        ds = LocalXpuBenchDataset(level=level)
         p = ds.get_taskid(problem_id)
         return str(p.path), load_path(p.path, f"ref_level{level}_{problem_id}")
 

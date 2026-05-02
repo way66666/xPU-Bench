@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from typing import Any
-from .dataset import q_Task, Load_module
+from .question_set import q_Task, Load_module
 from .xpu_machine import manual_seed, Tack_valuetodevice, check_useDevice, pointDevice, synchronize
 import torch  as t
 import torch_npu  as tn
@@ -25,13 +25,13 @@ def Prepareproblem(
 ) :
     resolved_device = pointDevice(device)
     dtype=None
-    if machineCompute_precision.lower =="fp32":
+    if machineCompute_precision.lower() =="fp32":
         dtype=t.float32
-    elif machineCompute_precision.lower=="fp16":
+    elif machineCompute_precision.lower()=="fp16":
         dtype=t.float16
-    elif machineCompute_precision.lower=="bf16":
+    elif machineCompute_precision.lower()=="bf16":
         dtype=t.bfloat16
-    elif machineCompute_precision.lower =="bfloat16":
+    elif machineCompute_precision.lower() =="bfloat16":
         dtype=t.bfloat16
     else:
         print("No this machineCompute_precision")
@@ -110,7 +110,7 @@ def Compute_allclose(
     if isinstance(i, t.Tensor) and isinstance(k, t.Tensor):
         if i.shape != k.shape:
             return False
-        return t.allclose(i, k, absT=absT, Relative=Relative, equal_nan=True)
+        return t.allclose(i, k, atol=absT, rtol=Relative, equal_nan=True)
 
 
     if isinstance(i, dict) and isinstance(k, dict):

@@ -35,10 +35,10 @@ def compileModel_mode(
     elif modeTolow != "torchair":
         if modeTolow=="compile":
             print("no support compile mode")
-        raise ValueError(f"Unsupported compile mode: {compile_mode}")
+        raise ValueError(f"Unsupported this mode")
     
-    cofingcompile, backcann = torch_Airmode()
-    compiler_config = cofingcompile()
-    npu_backend = backcann(compiler_config=compiler_config)
-    compiled_model = torch.compile(M, backend=npu_backend, dynamic=dynamic)
+    ccompile, backcann = torch_Airmode()
+    compiler_config = ccompile()
+    xpu_back = backcann(compiler_config=compiler_config)
+    compiled_model = torch.compile(M, backend=xpu_back, dynamic=dynamic)
     return compiled_model, {"compile_mode": "torchair", "dynamic": dynamic}

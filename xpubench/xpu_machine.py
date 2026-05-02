@@ -56,17 +56,19 @@ def check_useDevice(device=None):
 def Tack_valuetodevice(value, device=None, dtype=None):
     resolved = check_useDevice(device)
     target_dtype=None
-    if dtype is not None:
-        lower_dtype=dtype.lower()
-        if lower_dtype == "fp32":
-            target_dtype=torch.float32
-        elif lower_dtype =="fp16":
-            target_dtype=torch.float16
-        elif  lower_dtype=="bf16":
-            target_dtype=torch.bfloat16
+    if dtype is not None :
+        if isinstance(dtype, torch.dtype):
+            target_dtype = dtype
         else:
-            raise ValueError(f"Unsupported precision")
-
+            lower_dtype=dtype.lower()
+            if lower_dtype == "fp32":
+                target_dtype=torch.float32
+            elif lower_dtype =="fp16":
+                target_dtype=torch.float16
+            elif  lower_dtype=="bf16":
+                target_dtype=torch.bfloat16
+            else:
+                raise ValueError(f"Unsupported precision")
     if isinstance(value, torch.nn.Module):
         if target_dtype is None:
             return value.to(device=resolved)
@@ -166,7 +168,7 @@ def pointDevice(d=None):
     global Usedevice
     D_str = str(R)
     if Usedevice is not None and Usedevice != D_str:
-        raise RuntimeError("can't switch device mid-process please started new")
+        raise RuntimeError("can't switch device process please started new")
 
     torch.npu.set_device(R)
     Usedevice = D_str

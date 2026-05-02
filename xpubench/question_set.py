@@ -28,7 +28,7 @@ class q_Task:
         return self.path.stem
 
 
-class LocalNpuBenchDataset:
+class LocalXpuBenchDataset:
     def __init__(
         self,
         level,
@@ -120,7 +120,7 @@ class LocalNpuBenchDataset:
     def core_subset(self):
         IDs = CORE_IDS.get(self.level, [])
         available = set(self.get_taskids())
-        return  LocalNpuBenchDataset(
+        return  LocalXpuBenchDataset(
             level=self.level,
             base_Path=self.base_Path,
             task_ids=[tid for tid in IDs if tid in available],
@@ -130,7 +130,7 @@ class LocalNpuBenchDataset:
     def high_Quality_subset(self):
         ids = HIGH_QUALITY_IDS.get(self.level, [])
         available = set(self.get_taskids())
-        return LocalNpuBenchDataset(
+        return LocalXpuBenchDataset(
             level=self.level,
             base_Path=self.base_Path,
             task_ids=[tid for tid in ids if tid in available],
