@@ -1,5 +1,4 @@
 from __future__ import annotations
-
 import argparse
 import json
 import sys
@@ -86,7 +85,7 @@ def main():
             "discard_first": args.dicarhead,
             "timing_method": args.method,
             "compile_mode": args.cmode,
-            "compile_dynamic": args.cmode,
+            "compile_dynamic": args.compile_dynamic,
             "clear_cache": args.clear_cache,
             "reset_seed_each_trial": args.restseed,
         },
@@ -116,7 +115,7 @@ def main():
                 prepared.model, compile_metadata = compileModel_mode(
                     prepared.model,
                     compile_mode=args.cmode,
-                    dynamic=args.cmode,
+                    dynamic=args.compile_dynamic,
                 )
                 _, stats = time_mode_executor(
                     prepared.model,

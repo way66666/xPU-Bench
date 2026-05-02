@@ -56,7 +56,6 @@ def timing_useNpu(
         synchronize(device)
 
     if clear_cache:
-        print("qingchu huancun ")
         emptyCache()
         resetPeamemory(device)
 
@@ -89,13 +88,13 @@ def timing_usehost(
     new_seed: int | None,
     seedFN: Any,
     clear_device_memo: bool,
-):
+):  
+
     for _ in range(num_warmup):
         if new_seed is not None:
             seedFN(new_seed)
         model(*clone_num(inputs))
         synchronize(device)
-
     if clear_device_memo:
         emptyCache()
         resetPeamemory(device)
@@ -126,8 +125,8 @@ def time_mode_executor(
     reset_seed: int | None = None,
     clear_device_memo: bool = False,
 ):
-    normalized = timing_method.lower()
-    if normalized == "npu_event":
+    N = timing_method.lower()
+    if N == "npu_event":
         elapsed_ms = timing_useNpu(
             model,
             inputs,
@@ -139,7 +138,7 @@ def time_mode_executor(
             seedFN,
             clear_device_memo,
         )
-    elif normalized == "host_time":
+    elif N == "host_time":
         elapsed_ms = timing_usehost(
             model,
             inputs,
