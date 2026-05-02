@@ -101,7 +101,6 @@ def main():
         )
         llkey = f"level{n}"
         results["levels"][llkey] = {}
-
         for T in dataset:
             print(f"[timing] {llkey} {T.name}")
             prepared = None
@@ -112,6 +111,8 @@ def main():
                     args.precision,
                     args.seed,
                 )
+                prepared.model.eval()
+
                 prepared.model, compile_metadata = compileModel_mode(
                     prepared.model,
                     compile_mode=args.cmode,
