@@ -8,12 +8,12 @@ class Model(nn.Module):
 
     def __init__(self, p):
         super(Model, self).__init__()
-        self.drop = nn.Dropout(p)
+        self.scale=p
         self.to(NPU_DEVICE)
     
     def forward(self, A, B):
         prob = torch.softmax(A, dim=1)
-        prob = self.drop(prob)
+        prob = prob*self.scale
         return torch.matmul(prob, B)
 
 

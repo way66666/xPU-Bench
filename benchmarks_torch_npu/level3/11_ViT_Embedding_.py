@@ -12,6 +12,7 @@ class Model(nn.Module):
         self.norm = nn.LayerNorm(dim)
         self.pos = nn.Parameter(torch.randn(1, 196, dim))
         self.to(NPU_DEVICE)
+        
     
     def forward(self, x):
         x = self.proj(x)

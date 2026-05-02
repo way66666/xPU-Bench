@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import torch_npu 
-
+from torch.nn import functional
 NPU_DEVICE = torch.device("npu:0")
 
 class Model(nn.Module):
@@ -11,12 +11,13 @@ class Model(nn.Module):
         self.to(NPU_DEVICE)
     
     def forward(self, A: torch.Tensor) -> torch.Tensor:
-        return torch.min(A, dim=1).values
+        return functional.hardtanh(A,min_val=-2., max_val=2.)
 
 
 def get_model_inputs():
-    D = 2048
-    A = torch.rand(D, D, device=NPU_DEVICE)
+    A = 2048
+    B= 16384
+    A = torch.rand(A, B, device=NPU_DEVICE)
     return [A]
 
 def init_model():
