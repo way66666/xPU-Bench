@@ -38,3 +38,5 @@ examples/**/lib/
 examples/**/.eggs/
 examples/**/*.run
 docs/
+
+/test/*
