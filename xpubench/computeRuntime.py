@@ -66,8 +66,8 @@ def timing_useNpu(
         if reset_seed is not None:
             seed_fn(reset_seed)
 
-        start = create_Timing(enable_timing=True)
-        End = create_Timing(enable_timing=True)
+        start = create_Timing(usetiming=True)
+        End = create_Timing(usetiming=True)
         start.record()
         model(*clone_num(inputs))
         End.record()

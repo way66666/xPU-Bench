@@ -68,7 +68,7 @@ def main():
         dataset = LocalXpuBenchDataset(
             level=n,
             task_ids=args.problem_ids,
-            id_range=tuple(args.id_range) if args.id_range else None,
+            Id_range=tuple(args.id_range) if args.id_range else None,
             Core=args.Core,
             subset=subset,
         )
@@ -95,7 +95,7 @@ def main():
                 output = run_taskAndoutput(prepared, seed=args.seed)
                 e = {
                     "status": "ok",
-                    "problem_id": problem.problem_id,
+                    "problem_id": problem.task_id,
                     "path": str(problem.path),
                     **compile_metadata,
                     "output_summary": serilize_error(output),
@@ -104,7 +104,7 @@ def main():
             except Exception as exc:
                 e = {
                     "status": "error",
-                    "problem_id": problem.problem_id,
+                    "problem_id": problem.task_id,
                     "path": str(problem.path),
                     **errortodicT(exc),
                 }

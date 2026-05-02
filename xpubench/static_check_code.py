@@ -274,8 +274,8 @@ class CHECKER_STATIC(ast.NodeVisitor):
         if literal and any(token in literal for token in supiciousRefer):
             self.add_finding(
                 "error",
-                "benchmark_file_access",
-                f"Literal path points at benchmark or result artifacts: {literal}",
+                "accessfile",
+                f"Literal path points at benchmark ",
                 node,
             )
 
@@ -287,7 +287,7 @@ class CHECKER_STATIC(ast.NodeVisitor):
                 if literal and any(token in literal for token in supiciousRefer):
                     self.add_finding(
                         "error",
-                        "benchmark_file_access",
+                        "accessfile",
                         f"Literal path points at benchmark or result artifacts: {literal}",
                         node,
                     )
@@ -328,7 +328,7 @@ def check_candidate_source(candidate_path: str | Path) :
     if locator.model_class is None:
         checker.add_finding("error", "missing_modelnew", "Candidate must have ModelNew class.")
     elif not checker.HAVEforward:
-        checker.add_finding("error", "missing_forward", "ModelNew must define a forward() method.", locator.model_class)
+        checker.add_finding("error", "missing_forward", "ModelNew must have  forward_method.", locator.model_class)
 
     summary = {
         "error": sum(1 for finding in checker.findings if finding.severity == "error"),
