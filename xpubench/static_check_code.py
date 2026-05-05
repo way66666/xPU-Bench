@@ -141,10 +141,10 @@ class CHECKER_STATIC(ast.NodeVisitor):
     def add_finding(self, severity: str, code: str, message: str, node: ast.AST | None = None) :
         self.findings.append(
             check_static(
-                severity=severity,
-                code=code,
-                message=message,
-                line=getattr(node, "lineno", None),
+                sever=severity,
+                CODING=code,
+                M=message,
+                l=getattr(node, "lno", None),
                 col=getattr(node, "col_offset", None),
             )
         )
@@ -306,10 +306,10 @@ def check_candidate_source(candidate_path: str | Path) :
         tree = ast.parse(source, filename=str(p))
     except SyntaxError as exc:
         finding = check_static(
-            severity="error",
-            code="syntax_error",
-            message=f" not valid Python to use",
-            line=exc.lineno,
+            sever="error",
+            CODING="syntax_error",
+            M=f" not valid Python to use",
+            l=exc.lineno,
             col=exc.offset,
         )
         return check_Result(
@@ -331,8 +331,8 @@ def check_candidate_source(candidate_path: str | Path) :
         checker.add_finding("error", "missing_forward", "ModelNew must have  forward_method.", locator.model_class)
 
     summary = {
-        "error": sum(1 for finding in checker.findings if finding.severity == "error"),
-        "warning": sum(1 for finding in checker.findings if finding.severity == "warning"),
+        "error": sum(1 for finding in checker.findings if finding.sever == "error"),
+        "warning": sum(1 for finding in checker.findings if finding.sever == "warning"),
     }
 
     status = "pass"
@@ -341,7 +341,7 @@ def check_candidate_source(candidate_path: str | Path) :
     elif summary["warning"] > 0:
         status = "warning"
 
-    checker.findings.sort(key=lambda item: (oder[item.severity], item.line or 0, item.col or 0))
+    checker.findings.sort(key=lambda item: (oder[item.sever], item.l or 0, item.col or 0))
     return check_Result(
         candidate_path=str(p),
         status=status,

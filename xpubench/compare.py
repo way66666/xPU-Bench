@@ -61,15 +61,22 @@ class answerEvalResult:
     reference_runtime_stats: dict[str, Any] = field(default_factory=dict)
 
 
-def loadTOresult(payload: dict[str, Any]):
+def loadTOresult(p):
     return answerEvalResult(
-        bool(payload.get("compiled", False)),
-        bool(payload.get("correctness", False)),
-        dict(payload.get("metadata", {})),
-        dict(payload.get("candidate_runtime_stats", {})),
-        dict(payload.get("reference_runtime_stats", {})),
+        bool(p.get("compiled", False)),
+        bool(p.get("correctness", False)),
+        dict(p.get("metadata", {})),
+        dict(p.get("candidate_runtime_stats", {})),
+        dict(p.get("reference_runtime_stats", {})),
     )
-
+def res_toload(result) :
+    return {
+        "compiled": result.compiled,
+        "correctness": result.correctness,
+        "metadata": result.metadata,
+        "candidate_runtime_stats": result.candidate_runtime_stats,
+        "reference_runtime_stats": result.reference_runtime_stats,
+    }
 
 def load_path(path: str | Path, module_name: str):
     d = Path(path).resolve()
@@ -94,7 +101,7 @@ def reference_sov(
         pa = Path(rasp).resolve()
         return str(pa), load_path(pa, f"ref_{pa.stem}")
 
-    if rolow in {"npubench", "bench", "benchmark"}:
+    if rolow in {"xpubench", "bench", "benchmark"}:
         if level is None or problem_id is None:
             raise ValueError("level && problem_id are required")
         ds = LocalXpuBenchDataset(level=level)
@@ -582,19 +589,19 @@ def EVAL_taskandans(
         metadata["error_type"] = "CandidateBuildError"
         metadata["error_message"] = "Candidate build/install failed before runtime evaluation."
         return answerEvalResult(compiled=False, correctness=False, metadata=metadata)
-  #TODO
     try:
         ref_model, ansmodel, inputs, compile_metadata = modelandinpus(
-            ref_module,
-            ansmodule,
-            resolved_device,
-            precision,
+            ansmodule=ansmodule,
+            ref_module=ref_module,
+            device=resolved_device,
+            precision=precision,
             seed=seed,
             reference_compile_mode=reference_compile_mode,
             ansCompilemode=ansCompilemode,
-            ansdymicMODE=reference_compile_dynamic,
-            ans_dynamicompile=ans_dynamicompile,
+            reference_compile_dynamic=reference_compile_dynamic,
+            ansdymicMODE=ans_dynamicompile,
         )
+        
         metadata.update(compile_metadata)
     except Exception as exc:
         metadata.update(errortodicT(exc))
@@ -641,25 +648,27 @@ def EVAL_taskandans(
                 ref_model,
                 inputs,
                 device=str(check_useDevice(resolved_device)),
-                seed_fn=manual_seed,
+                seedFN=manual_seed,
                 timing_method=timing_method,
                 num_warmup=num_warmup,
                 num_trials=num_perf_trials,
                 discard_first=discard_first,
                 reset_seed=seed if reset_seed_each_trial else None,
-                clear_cache=clear_cache,
+                clear_device_memo=clear_cache,
             )
+
+
             candidate_elapsed, candidate_stats = time_mode_executor(
                 ansmodel,
                 inputs,
                 device=str(check_useDevice(resolved_device)),
-                seed_fn=manual_seed,
+                seedFN=manual_seed,
                 timing_method=timing_method,
                 num_warmup=num_warmup,
                 num_trials=num_perf_trials,
                 discard_first=discard_first,
                 reset_seed=seed if reset_seed_each_trial else None,
-                clear_cache=clear_cache,
+                clear_device_memo=clear_cache,
             )
             result.reference_runtime_stats = reference_stats
             result.candidate_runtime_stats = candidate_stats
@@ -680,9 +689,9 @@ def EVAL_taskandans(
 def _subprocess_worker(result_queue: Any, kwargs: dict[str, Any]):
     try:
         result = EVAL_taskandans(**kwargs)
-        payload = loadTOresult(result)
+        payload = res_toload(result)
     except BaseException as exc:  
-        payload = loadTOresult(
+        payload = res_toload(
             answerEvalResult(
                 compiled=False,
                 correctness=False,
