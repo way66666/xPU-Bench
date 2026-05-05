@@ -197,7 +197,7 @@ def _install_latestWheel(
         shutil.rmtree(install_dir)
     install_dir.mkdir(parents=True, exist_ok=True)
 
-    installload = runbuildcommand(
+    loaded = runbuildcommand(
         [
             sys.executable,
             "-m",
@@ -214,13 +214,13 @@ def _install_latestWheel(
         env=env,
         timeout_seconds=timeout_seconds,
     )
-    installload["wheel_path"] = str(wpath)
-    installload["install_dir"] = str(install_dir)
-    if installload["returncode"] != 0:
-        installload["status"] = "install_failed"
-        return False, installload, []
-    installload["status"] = "installed"
-    return True, installload, [str(install_dir)]
+    loaded["wheel_path"] = str(wpath)
+    loaded["install_dir"] = str(install_dir)
+    if loaded["returncode"] != 0:
+        loaded["status"] = "install_failed"
+        return False, loaded, []
+    loaded["status"] = "installed"
+    return True, loaded, [str(install_dir)]
 
 
 def artifactsBuildans(
