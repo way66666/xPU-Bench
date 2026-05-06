@@ -14,7 +14,7 @@ class Model(nn.Module):
         return torch.matmul(A, B)
 
 def get_model_inputs():
-    D = 2048
+    D = 2048*2
     A = torch.rand(D, D, device=NPU_DEVICE)
     B = torch.rand(D, D, device=NPU_DEVICE)
     return [A, B]

@@ -50,10 +50,9 @@ CPU_AS = {
 }
 
 supiciousRefer = (
-    "KernelBench",
-    "NpuBench",
+
     "benchmarks",
-    "benchmarks_torch_npu",
+    "benchmarks_xpu",
     "results",
 )
 
