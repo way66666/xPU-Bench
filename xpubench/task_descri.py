@@ -100,23 +100,18 @@ def try_process_tip(tip_option: str):
 
 def testcom(level: int, problem_id: int):
     lines = [
-        "NPUBENCH_SOC_VERSION=<actual_chip_from_npu_smi_info> python3 scripts/run_and_check_npu.py \\",
+        "NPUBENCH_SOC_VERSION=<actual_chip_from_npu_smi_info> python3 scripts/test_envirAndans.py\\",
         "  --ref-origin npubench \\",
         f"  --level {level} \\",
         f"  --problem-id {problem_id} \\",
-        "  --candidate-path /path/to/model_new_npu.py \\",
+        "  --ans_path /path/to/model_new.py \\",
         "  --device npu:0 \\",
         "  --precision fp32 \\",
-        "  --extra-python-path /path/to/custom_op_project \\",
-        "  --measure-performance \\",
-        "  --timeout-seconds 600 \\",
+        "  --peform \\",
+        "  --timeouttime 600 \\",
         f"  --output-json results/run_and_check_level{level}_{problem_id}.json",
     ]
     return "\n".join(lines)
-
-
-
-
 
 def get_tasktip(
     level: int,
