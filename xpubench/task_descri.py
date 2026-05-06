@@ -8,7 +8,7 @@ from .question_set import PROBLEM_PATH, LocalXpuBenchDataset
 R = Path(__file__).resolve().parents[1]
 T_rootp = R / "tip"
 EXAM_RP = R / "examples"
-bench_root = R / "benchmarks_torch_npu"
+bench_root = R / "benchmarks_xpu"
 
 
 @dataclass(frozen=True)

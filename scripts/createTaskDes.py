@@ -28,7 +28,7 @@ def main():
         level=As.level,
         problem_id=As.problem_id,
         tip_option=As.tip_option,
-        base_path=As.base_path or (ROOT / "benchmarks_torch_npu"),
+        base_path=As.base_path or (ROOT / "benchmarks_xpu"),
     )
 
 

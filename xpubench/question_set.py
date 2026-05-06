@@ -2,7 +2,7 @@
 from pathlib import Path
 import importlib.util
 
-PROBLEM_PATH = Path(__file__).resolve().parents[1] / "benchmarks_torch_npu"
+PROBLEM_PATH = Path(__file__).resolve().parents[1] / "benchmarks_xpu"
 CORE_IDS = {
     1: [1, 2, 5, 7, 14, 18, 20],
     2: [1, 4, 6, 8, 12, 15, 18, 20],
