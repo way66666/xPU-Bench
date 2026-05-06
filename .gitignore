@@ -40,3 +40,4 @@ examples/**/*.run
 docs/
 
 /test/*
+/examples/*
