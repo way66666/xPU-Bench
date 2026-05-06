@@ -4,7 +4,6 @@ import zipfile
 from pathlib import Path
 import streamlit as s
 import sys
-print(sys.path)  # 看看第一个路径是不是项目根目录
 from xpubench.question_set import PROBLEM_PATH, LocalXpuBenchDataset
 from xpubench.static_check_code import check_candidate_source
 
